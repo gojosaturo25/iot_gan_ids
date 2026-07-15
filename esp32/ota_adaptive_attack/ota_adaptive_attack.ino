@@ -10,13 +10,13 @@
     MODE 0 — NORMAL    : Send unmodified sensor data (baseline)
     MODE 1 — RL_ATTACK : Apply RL perturbations (adaptive attack)
     MODE 2 — RANDOM    : Random perturbations (comparison baseline)
-  
+
   Switch modes via Serial: send '0', '1', or '2'
   
   Hardware: ESP32 + DHT22 sensor
   Server  : collect_data_ids.py running on your laptop
 */
-
+                            
 #include <WiFi.h>
 #include <HTTPClient.h>
 #include <ArduinoJson.h>
@@ -40,7 +40,7 @@ const int   SERVER_PORT   = 8080;
 
 // Attack configuration
 #define SEND_INTERVAL_MS  1000    // 1 second between packets
-#define RANDOM_PERTURB    1.5f   // random attack magnitude
+#define RANDOM_PERTURB    0.3f   // random attack magnitude
 
 // ═══════════════════════════════════════════════════════
 //  ATTACK MODES
